@@ -45,7 +45,6 @@ onMounted(() => {
     login.value = account.login
     password.value = account.password || ''
 
-    // Mark as touched if already has values (existing account)
     if (account.login) {
       touched.value.login = true
     }
@@ -56,7 +55,6 @@ onMounted(() => {
 })
 
 function validateAndSave() {
-  // Only show error if field was touched
   const loginInvalid = !login.value.trim()
   const passwordInvalid = !isLdap.value && !password.value.trim()
 
